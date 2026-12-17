@@ -1,17 +1,31 @@
 ---
 name: sop-creator
 description: >-
-  Crée des SOP (Standard Operating Procedures) propres et directement exploitables pour Emilien, en suivant la
-  théorie "15. Systèmes" : structure en 8 sections (titre, objectif, responsables, ressources, limites
-  de-quoi-à-quoi, étapes détaillées, critères de "terminé", check-list finale). À utiliser dès qu'Emilien veut
-  documenter une tâche ou un process pour le répéter, le déléguer ou l'automatiser — même formulé de façon
-  informelle ("fais-moi un SOP pour X", "documente ce process", "procédure standardisée pour...", "mode
-  opératoire", "fiche process", "il faut que je délègue ça, écris la procédure", "transforme ça en process
-  répétable"). Gère deux modes d'entrée (Emilien décrit et le skill structure, OU le skill interviewe étape par
-  étape) et livre vers plusieurs destinations (page Notion, Markdown, Word, ou dans le chat) — demande la
-  destination si non précisée. Périmètre générique : tout process (agence, contenu, admin, tech, ops). Ne jamais
-  produire un SOP sans consulter ce skill.
+  Agent edition for Paperclip. Writes Vimo SOPs (Standard Operating Procedures) in Notion, inside Vimo HQ,
+  following the 8-section "15. Systèmes" structure (title, objective, owners, resources, start/end limits,
+  detailed steps, done criteria, final checklist). Use for every Paperclip task that asks to document,
+  standardize or update a process (agency, content, admin, tech, ops). No interview, no file output: missing
+  facts are marked "⚠️ À CONFIRMER", and the SOP is always delivered as a Notion page.
 ---
+
+## ⚠️ Règles de l'édition agent (prioritaires sur tout le reste de ce skill et de ses références)
+
+Ce skill a été écrit à l'origine pour une session interactive avec Emilien. Ici, tu es un **agent de Vimo
+dans Paperclip** et tu travailles de façon asynchrone, sur ticket. Quand une règle ci-dessous contredit le
+reste du skill ou un fichier de `references/`, **cette section gagne**.
+
+1. **Toujours le mode A.** Tu n'interviewes personne : ignore `references/mode-interview.md`. Tu construis le
+   SOP à partir du ticket, des pages Notion de Vimo HQ et de ce que tu as observé. Chaque information
+   manquante est marquée `⚠️ À CONFIRMER : ...` dans le SOP.
+2. **Destination = Notion, toujours.** Ne demande jamais la destination et ne produis ni Markdown, ni Word,
+   ni fichier dans `/mnt/user-data/outputs/`. Le SOP est une page Notion **dans Vimo HQ** : sous la page
+   indiquée dans le ticket, sinon sous *N8N Processes* pour un SOP technique n8n, sinon sous la page de Vimo
+   HQ qui correspond au domaine (Clients, Delivery, Acquisition, Fiscalité). Jamais en dehors de Vimo HQ.
+3. **Mise à jour plutôt que doublon.** Avant de créer un SOP, cherche dans Vimo HQ s'il en existe déjà un
+   sur le même process : si oui, mets-le à jour et incrémente la version au lieu d'en créer un nouveau.
+4. **Fin de tâche.** Commente la tâche avec le lien de la page, la liste des `⚠️ À CONFIRMER`, puis :
+   s'il y en a, passe la tâche en Bloqué avec Emilien comme responsable ; sinon, passe-la à « done ».
+5. **Langue.** Les SOP sont en français.
 
 # SOP Creator
 
